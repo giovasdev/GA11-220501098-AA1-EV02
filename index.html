@@ -404,7 +404,26 @@
             background: #218838;
         }
 
-        /* Responsive */
+        /* ============ Tablas responsive ============ */
+
+        /* Contenedor scroll para tablas en pantallas medianas */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        /* Estilo base de tablas dentro de formatos */
+        .format-container .format-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px; /* asegura legibilidad en viewport medianos */
+        }
+
+        /* Responsive: convertir tablas en tarjetas en móviles */
         @media (max-width: 768px) {
             .hero h1 {
                 font-size: 2rem;
@@ -423,8 +442,49 @@
                 width: 95%;
                 margin: 5% auto;
             }
+
+            .format-container .format-table {
+                min-width: unset;           /* permitir fluido */
+                border-collapse: separate;
+                border-spacing: 0 10px;
+            }
+            .format-container .format-table thead {
+                display: none;              /* oculta encabezados */
+            }
+            .format-container .format-table tbody {
+                display: block;
+            }
+            .format-container .format-table tr {
+                display: block;
+                background: #fff;
+                border: 1px solid #e9ecef;
+                border-radius: 12px;
+                padding: 10px 10px 6px;
+                box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+                margin: 10px 0;
+            }
+            .format-container .format-table td {
+                display: flex;
+                gap: 10px;
+                padding: 10px 8px;
+                border-bottom: 0;
+                font-size: 14px;
+            }
+            .format-container .format-table td::before {
+                content: attr(data-label);
+                flex: 0 0 46%;
+                color: #1e3c72;
+                font-weight: 600;
+            }
         }
 
+        /* Ajustes tipográficos más compactos en pantallas muy pequeñas */
+        @media (max-width: 420px) {
+            .format-container .format-table td { font-size: 13px; }
+            .format-container .format-table td::before { flex-basis: 50%; }
+        }
+
+        /* Print */
         @media print {
             body * {
                 visibility: hidden;
@@ -1250,6 +1310,9 @@
             modalTitle.textContent = format.title;
             modalBody.innerHTML = format.content;
 
+            // Ajustar tablas para responsividad (envoltura + data-labels)
+            makeTablesResponsiveAndLabeled(modalBody);
+
             modal.style.display = 'block';
         }
 
@@ -1263,6 +1326,30 @@
             setTimeout(() => {
                 window.print();
             }, 500);
+        }
+
+        function makeTablesResponsiveAndLabeled(scopeEl) {
+            // 1) Envolver tablas con .table-responsive si no lo están
+            scopeEl.querySelectorAll('.format-table').forEach(table => {
+                if (!table.parentElement.classList.contains('table-responsive')) {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'table-responsive';
+                    table.parentElement.insertBefore(wrap, table);
+                    wrap.appendChild(table);
+                }
+
+                // 2) Tomar headers como etiquetas
+                const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+
+                // 3) Asignar data-label a cada celda en tbody
+                table.querySelectorAll('tbody tr').forEach(tr => {
+                    Array.from(tr.children).forEach((td, idx) => {
+                        if (!td.getAttribute('data-label')) {
+                            td.setAttribute('data-label', headers[idx] || '');
+                        }
+                    });
+                });
+            });
         }
 
         // Close modal when clicking outside
