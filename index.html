@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño de Instrumentos de Calidad de Software</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #1e3c72;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+            text-align: center;
+        }
+
+        section p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: #1e3c72;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a5298;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #1e3c72;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        /* Best Practices */
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .practice-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .practice-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .practice-item h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #1e3c72;
+        }
+
+        .timeline-item h3 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: 15px;
+            box-shadow: 0 5px 50px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0;
+            text-align: left;
+        }
+
+        .close {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .format-container {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 2rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .format-header {
+            text-align: center;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .format-header h1 {
+            color: #1e3c72;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .format-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #1e3c72;
+        }
+
+        .format-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .format-table th {
+            background: #1e3c72;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .format-table td {
+            border: 1px solid #dee2e6;
+            padding: 1rem;
+        }
+
+        .format-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .format-section {
+            margin-bottom: 2rem;
+        }
+
+        .format-section h3 {
+            color: #1e3c72;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .print-button {
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .print-button:hover {
+            background: #218838;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .format-info {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .format-container, .format-container * {
+                visibility: visible;
+            }
+            .format-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">📊 Calidad de Software</div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#instrumentos">Instrumentos</a></li>
+                <li><a href="#practicas">Prácticas</a></li>
+                <li><a href="#proceso">Proceso</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Diseño de Instrumentos de Calidad de Software</h1>
+            <p>Metodologías y estándares profesionales aplicados al proyecto Sistema de gestion de inventarios</p>
+            <a href="#instrumentos" class="cta-button">Explorar Instrumentos</a>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section class="container">
+        <h2>Introducción</h2>
+        <p>Este documento presenta el diseño y la implementación de un conjunto de instrumentos de aseguramiento de la calidad de software. Estos instrumentos han sido fundamentados y alineados con los estándares internacionales más reconocidos de la industria, incluyendo la norma ISO/IEC 25010 (para modelos de calidad de producto), el modelo CMMI (para la mejora de procesos), los estándares de la IEEE (para ingeniería de software) y el marco de ITIL (para la gestión de servicios). El objetivo es establecer un marco robusto y coherente para la evaluación y mejora continua del producto y del proceso de desarrollo: <br> <a href="https://github.com/giovasdev/inventario_app" target="_blank" style="color: #1e3c72; font-weight: 600;">Sistema de gestión de inventarios</a>.</p>
+    </section>
+
+    <!-- Instrumentos de Calidad -->
+    <section class="container" id="instrumentos">
+        <h2>Instrumentos de Calidad Diseñados</h2>
+        <p>Formatos profesionales listos para implementar en proyectos de software</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>📋 Lista de Verificación (Checklist)</h3>
+                <p>Instrumento para verificar el cumplimiento de requisitos de calidad basado en ISO 25010. Incluye criterios de funcionalidad, usabilidad, rendimiento y seguridad.</p>
+                <div class="card-buttons">
+                    <button class="btn btn-primary" onclick="openModal('checklist')">👁️ Visualizar</button>
+                    <button class="btn btn-secondary" onclick="printFormat('checklist')">🖨️ Imprimir</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔗 Matriz de Trazabilidad de Requisitos</h3>
+                <p>Herramienta para rastrear requisitos desde su origen hasta su implementación y pruebas, asegurando cobertura completa del proyecto.</p>
+                <div class="card-buttons">
+                    <button class="btn btn-primary" onclick="openModal('trazabilidad')">👁️ Visualizar</button>
+                    <button class="btn btn-secondary" onclick="printFormat('trazabilidad')">🖨️ Imprimir</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧪 Plan de Pruebas de Software</h3>
+                <p>Documento estructurado según IEEE 829 que define estrategias, casos de prueba, recursos y cronograma para validar el software.</p>
+                <div class="card-buttons">
+                    <button class="btn btn-primary" onclick="openModal('pruebas')">👁️ Visualizar</button>
+                    <button class="btn btn-secondary" onclick="printFormat('pruebas')">🖨️ Imprimir</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📊 Métricas de Calidad</h3>
+                <p>Dashboard de indicadores clave de rendimiento (KPIs) para medir la calidad del software en términos cuantitativos y objetivos.</p>
+                <div class="card-buttons">
+                    <button class="btn btn-primary" onclick="openModal('metricas')">👁️ Visualizar</button>
+                    <button class="btn btn-secondary" onclick="printFormat('metricas')">🖨️ Imprimir</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🐛 Registro de Incidencias</h3>
+                <p>Formato para documentar, clasificar y dar seguimiento a defectos, bugs y problemas encontrados durante el desarrollo y pruebas.</p>
+                <div class="card-buttons">
+                    <button class="btn btn-primary" onclick="openModal('incidencias')">👁️ Visualizar</button>
+                    <button class="btn btn-secondary" onclick="printFormat('incidencias')">🖨️ Imprimir</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mejores Prácticas -->
+    <section style="background: white;" id="practicas">
+        <div class="container">
+            <h2>Mejores Prácticas Aplicadas</h2>
+            <p>Estándares y metodologías internacionales implementados</p>
+
+            <div class="practices-grid">
+                <div class="practice-item">
+                    <div class="practice-icon">🏆</div>
+                    <h3>ISO 25010</h3>
+                    <p>Modelo de calidad del producto software</p>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">📈</div>
+                    <h3>CMMI</h3>
+                    <p>Mejora de procesos de desarrollo</p>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">⚙️</div>
+                    <h3>IEEE 829</h3>
+                    <p>Estándar de documentación de pruebas</p>
+                </div>
+                <div class="practice-item">
+                    <div class="practice-icon">🔄</div>
+                    <h3>ITIL</h3>
+                    <p>Gestión de servicios de TI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proceso de Desarrollo -->
+    <section class="container" id="proceso">
+        <h2>Proceso de Desarrollo Personal</h2>
+        <p>Metodología aplicada en la creación de los instrumentos</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>1. Análisis de Requisitos</h3>
+                <p>Análisis del proyecto Sistema de gestión de inventarios para identificar necesidades de calidad.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2. Investigación de Estándares</h3>
+                <p>Revisión de ISO 25010, CMMI, IEEE e ITIL para fundamentar los instrumentos en mejores prácticas.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>3. Diseño de Instrumentos</h3>
+                <p>Creación de formatos profesionales adaptados a las necesidades específicas del proyecto.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>4. Validación y Ajustes</h3>
+                <p>Revisión de completitud, coherencia y aplicabilidad de cada instrumento diseñado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusiones -->
+    <section style="background: white;">
+        <div class="container">
+            <h2>Conclusiones</h2>
+            <p>Los instrumentos de calidad diseñados proporcionan un marco estructurado y profesional para garantizar la calidad del software. La aplicación de estándares internacionales como ISO 25010, CMMI, IEEE e ITIL asegura que el proyecto Sistema de gestión de inventarios cumpla con los más altos niveles de calidad, facilitando la detección temprana de defectos, la trazabilidad de requisitos y la medición objetiva del rendimiento del sistema.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://github.com/giovasdev/inventario_app" target="_blank">GitHub</a>
+                <a href="#instrumentos">Instrumentos</a>
+                <a href="#practicas">Prácticas</a>
+            </div>
+            <p>© 2025 Diseño de Instrumentos de Calidad de Software - SENA</p>
+            <p>Andres Giovanny Vasco</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="formatModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Formato</h2>
+                <span class="close" onclick="closeModal()">×</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Format templates
+        const formats = {
+            checklist: {
+                title: 'Lista de Verificación de Calidad de Software',
+                content: `
+                    <div class="format-container" id="printable-checklist">
+                        <div class="format-header">
+                            <h1>LISTA DE VERIFICACIÓN DE CALIDAD DE SOFTWARE</h1>
+                            <p style="color: #666;">Basado en ISO 25010</p>
+                        </div>
+
+                        <div class="format-info">
+                            <div class="info-item">
+                                <span class="info-label">Proyecto:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Versión:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Evaluador:</span>
+                                <span>_________________________________</span>
+                            </div>
+                        </div>
+
+                        <table class="format-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">#</th>
+                                    <th style="width: 25%;">Característica</th>
+                                    <th style="width: 45%;">Criterio de Verificación</th>
+                                    <th style="width: 10%;">Cumple</th>
+                                    <th style="width: 15%;">Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>Funcionalidad</strong></td>
+                                    <td>El sistema cumple con todos los requisitos funcionales especificados</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>Usabilidad</strong></td>
+                                    <td>La interfaz es intuitiva y fácil de usar para el usuario final</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>Rendimiento</strong></td>
+                                    <td>Los tiempos de respuesta son menores a 3 segundos</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>Seguridad</strong></td>
+                                    <td>Implementa autenticación y autorización adecuadas</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>Compatibilidad</strong></td>
+                                    <td>Funciona correctamente en diferentes navegadores y dispositivos</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>Mantenibilidad</strong></td>
+                                    <td>El código está documentado y sigue estándares de codificación</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>Portabilidad</strong></td>
+                                    <td>El sistema puede ser instalado en diferentes entornos</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>Fiabilidad</strong></td>
+                                    <td>El sistema maneja errores de forma apropiada</td>
+                                    <td>☐ Sí ☐ No</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="format-section">
+                            <h3>Resumen de Evaluación</h3>
+                            <p><strong>Total de criterios evaluados:</strong> _______</p>
+                            <p><strong>Criterios cumplidos:</strong> _______</p>
+                            <p><strong>Porcentaje de cumplimiento:</strong> _______</p>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>Observaciones Generales</h3>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                        </div>
+
+                        <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div>
+                                <p><strong>Firma del Evaluador:</strong></p>
+                                <p style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 0.5rem;">_______________________</p>
+                            </div>
+                            <div>
+                                <p><strong>Fecha:</strong></p>
+                                <p style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 0.5rem;">_______________________</p>
+                            </div>
+                        </div>
+
+                        <button class="print-button" onclick="window.print()">🖨️ Imprimir Formato</button>
+                    </div>
+                `
+            },
+            trazabilidad: {
+                title: 'Matriz de Trazabilidad de Requisitos',
+                content: `
+                    <div class="format-container" id="printable-trazabilidad">
+                        <div class="format-header">
+                            <h1>MATRIZ DE TRAZABILIDAD DE REQUISITOS</h1>
+                            <p style="color: #666;">Control y seguimiento de requisitos</p>
+                        </div>
+
+                        <div class="format-info">
+                            <div class="info-item">
+                                <span class="info-label">Proyecto:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Versión:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Responsable:</span>
+                                <span>_________________________________</span>
+                            </div>
+                        </div>
+
+                        <table class="format-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Req.</th>
+                                    <th>Descripción</th>
+                                    <th>Prioridad</th>
+                                    <th>Origen</th>
+                                    <th>Diseño</th>
+                                    <th>Implementación</th>
+                                    <th>Prueba</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>REQ-001</td>
+                                    <td></td>
+                                    <td>☐ Alta ☐ Media ☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>REQ-002</td>
+                                    <td></td>
+                                    <td>☐ Alta ☐ Media ☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>REQ-003</td>
+                                    <td></td>
+                                    <td>☐ Alta ☐ Media ☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>REQ-004</td>
+                                    <td></td>
+                                    <td>☐ Alta ☐ Media ☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td>REQ-005</td>
+                                    <td></td>
+                                    <td>☐ Alta ☐ Media ☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="format-section">
+                            <h3>Leyenda de Estados</h3>
+                            <p><strong>P:</strong> Pendiente | <strong>EP:</strong> En Progreso | <strong>C:</strong> Completado | <strong>V:</strong> Verificado</p>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>Estadísticas</h3>
+                            <p><strong>Total de requisitos:</strong> _______</p>
+                            <p><strong>Requisitos completados:</strong> _______</p>
+                            <p><strong>Requisitos pendientes:</strong> _______</p>
+                            <p><strong>Porcentaje de avance:</strong> _______</p>
+                        </div>
+
+                        <button class="print-button" onclick="window.print()">🖨️ Imprimir Formato</button>
+                    </div>
+                `
+            },
+            pruebas: {
+                title: 'Plan de Pruebas de Software',
+                content: `
+                    <div class="format-container" id="printable-pruebas">
+                        <div class="format-header">
+                            <h1>PLAN DE PRUEBAS DE SOFTWARE</h1>
+                            <p style="color: #666;">Basado en IEEE 829</p>
+                        </div>
+
+                        <div class="format-info">
+                            <div class="info-item">
+                                <span class="info-label">Proyecto:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Versión:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Responsable:</span>
+                                <span>_________________________________</span>
+                            </div>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>1. Objetivo de las Pruebas</h3>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>2. Alcance</h3>
+                            <p><strong>Módulos a probar:</strong></p>
+                            <p>_______________________________________________________________________________</p>
+                            <p><strong>Módulos excluidos:</strong></p>
+                            <p>_______________________________________________________________________________</p>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>3. Casos de Prueba</h3>
+                            <table class="format-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Descripción</th>
+                                        <th>Tipo</th>
+                                        <th>Prioridad</th>
+                                        <th>Resultado Esperado</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CP-001</td>
+                                        <td></td>
+                                        <td>☐ Funcional ☐ Integración ☐ Sistema</td>
+                                        <td>☐ Alta ☐ Media ☐ Baja</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CP-002</td>
+                                        <td></td>
+                                        <td>☐ Funcional ☐ Integración ☐ Sistema</td>
+                                        <td>☐ Alta ☐ Media ☐ Baja</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CP-003</td>
+                                        <td></td>
+                                        <td>☐ Funcional ☐ Integración ☐ Sistema</td>
+                                        <td>☐ Alta ☐ Media ☐ Baja</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CP-004</td>
+                                        <td></td>
+                                        <td>☐ Funcional ☐ Integración ☐ Sistema</td>
+                                        <td>☐ Alta ☐ Media ☐ Baja</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>4. Recursos Necesarios</h3>
+                            <p><strong>Equipo de pruebas:</strong> _________________________________________________</p>
+                            <p><strong>Herramientas:</strong> _________________________________________________</p>
+                            <p><strong>Entorno de pruebas:</strong> _________________________________________________</p>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>5. Cronograma</h3>
+                            <p><strong>Fecha de inicio:</strong> _________________________________________________</p>
+                            <p><strong>Fecha de finalización:</strong> _________________________________________________</p>
+                        </div>
+
+                        <button class="print-button" onclick="window.print()">🖨️ Imprimir Formato</button>
+                    </div>
+                `
+            },
+            metricas: {
+                title: 'Métricas de Calidad de Software',
+                content: `
+                    <div class="format-container" id="printable-metricas">
+                        <div class="format-header">
+                            <h1>MÉTRICAS DE CALIDAD DE SOFTWARE</h1>
+                            <p style="color: #666;">Indicadores clave de rendimiento (KPIs)</p>
+                        </div>
+
+                        <div class="format-info">
+                            <div class="info-item">
+                                <span class="info-label">Proyecto:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Período:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Analista:</span>
+                                <span>_________________________________</span>
+                            </div>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>1. Métricas de Código</h3>
+                            <table class="format-table">
+                                <thead>
+                                    <tr>
+                                        <th>Métrica</th>
+                                        <th>Valor Actual</th>
+                                        <th>Objetivo</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Líneas de código (LOC)</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Complejidad ciclomática</td>
+                                        <td></td>
+                                        <td>< 10</td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cobertura de código (%)</td>
+                                        <td></td>
+                                        <td>> 80%</td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Duplicación de código (%)</td>
+                                        <td></td>
+                                        <td>< 5%</td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>2. Métricas de Defectos</h3>
+                            <table class="format-table">
+                                <thead>
+                                    <tr>
+                                        <th>Métrica</th>
+                                        <th>Valor</th>
+                                        <th>Observaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Defectos totales encontrados</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Defectos críticos</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Defectos resueltos</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Densidad de defectos (defectos/KLOC)</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>3. Métricas de Rendimiento</h3>
+                            <table class="format-table">
+                                <thead>
+                                    <tr>
+                                        <th>Métrica</th>
+                                        <th>Valor Actual</th>
+                                        <th>Objetivo</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Tiempo de respuesta promedio (ms)</td>
+                                        <td></td>
+                                        <td>< 3000 ms</td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tiempo de carga de página (s)</td>
+                                        <td></td>
+                                        <td>< 5 s</td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Disponibilidad del sistema (%)</td>
+                                        <td></td>
+                                        <td>> 99%</td>
+                                        <td>☐ ✓ ☐ ✗</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>4. Análisis y Recomendaciones</h3>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                        </div>
+
+                        <button class="print-button" onclick="window.print()">🖨️ Imprimir Formato</button>
+                    </div>
+                `
+            },
+            incidencias: {
+                title: 'Registro de Incidencias',
+                content: `
+                    <div class="format-container" id="printable-incidencias">
+                        <div class="format-header">
+                            <h1>REGISTRO DE INCIDENCIAS</h1>
+                            <p style="color: #666;">Control y seguimiento de defectos</p>
+                        </div>
+
+                        <div class="format-info">
+                            <div class="info-item">
+                                <span class="info-label">Proyecto:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Versión:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha:</span>
+                                <span>_________________________________</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Responsable:</span>
+                                <span>_________________________________</span>
+                            </div>
+                        </div>
+
+                        <table class="format-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Fecha</th>
+                                    <th>Descripción</th>
+                                    <th>Severidad</th>
+                                    <th>Módulo</th>
+                                    <th>Reportado por</th>
+                                    <th>Asignado a</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>INC-001</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Crítica<br>☐ Alta<br>☐ Media<br>☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Abierto<br>☐ En progreso<br>☐ Resuelto<br>☐ Cerrado</td>
+                                </tr>
+                                <tr>
+                                    <td>INC-002</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Crítica<br>☐ Alta<br>☐ Media<br>☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Abierto<br>☐ En progreso<br>☐ Resuelto<br>☐ Cerrado</td>
+                                </tr>
+                                <tr>
+                                    <td>INC-003</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Crítica<br>☐ Alta<br>☐ Media<br>☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Abierto<br>☐ En progreso<br>☐ Resuelto<br>☐ Cerrado</td>
+                                </tr>
+                                <tr>
+                                    <td>INC-004</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Crítica<br>☐ Alta<br>☐ Media<br>☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Abierto<br>☐ En progreso<br>☐ Resuelto<br>☐ Cerrado</td>
+                                </tr>
+                                <tr>
+                                    <td>INC-005</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Crítica<br>☐ Alta<br>☐ Media<br>☐ Baja</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>☐ Abierto<br>☐ En progreso<br>☐ Resuelto<br>☐ Cerrado</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="format-section">
+                            <h3>Detalle de Incidencia</h3>
+                            <p><strong>ID de Incidencia:</strong> _________________________________________________</p>
+                            <p><strong>Descripción detallada:</strong></p>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                            <p><strong>Pasos para reproducir:</strong></p>
+                            <p>1. ___________________________________________________________________________</p>
+                            <p>2. ___________________________________________________________________________</p>
+                            <p>3. ___________________________________________________________________________</p>
+                            <p><strong>Resultado esperado:</strong> _________________________________________________</p>
+                            <p><strong>Resultado actual:</strong> _________________________________________________</p>
+                            <p><strong>Solución propuesta:</strong></p>
+                            <p>_______________________________________________________________________________</p>
+                            <p>_______________________________________________________________________________</p>
+                        </div>
+
+                        <div class="format-section">
+                            <h3>Estadísticas</h3>
+                            <p><strong>Total de incidencias:</strong> _______</p>
+                            <p><strong>Incidencias críticas:</strong> _______</p>
+                            <p><strong>Incidencias resueltas:</strong> _______</p>
+                            <p><strong>Incidencias pendientes:</strong> _______</p>
+                        </div>
+
+                        <button class="print-button" onclick="window.print()">🖨️ Imprimir Formato</button>
+                    </div>
+                `
+            }
+        };
+
+        function openModal(formatType) {
+            const modal = document.getElementById('formatModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            const format = formats[formatType];
+            modalTitle.textContent = format.title;
+            modalBody.innerHTML = format.content;
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('formatModal');
+            modal.style.display = 'none';
+        }
+
+        function printFormat(formatType) {
+            openModal(formatType);
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('formatModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
